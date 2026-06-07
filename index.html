@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>507 Lux Lounge | Travel Value AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="507 Lux Lounge home">
+          <span class="brand-mark">507</span>
+          <span>Lux Lounge</span>
+        </a>
+        <div class="nav-links">
+          <a href="#planner">Plan</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#integrations">Integrations</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-powered travel value finder</p>
+          <h1>Find the trip that gives you the most luxury for every dollar.</h1>
+          <p class="hero-text">
+            Compare flights, Hilton Friends &amp; Family-style hotel rates,
+            Airbnb-style stays, weather, and trip category preferences in one
+            score so you can book the best overall value.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#planner">Start planning</a>
+            <a class="button ghost" href="#integrations">See platform plan</a>
+          </div>
+        </div>
+        <aside class="deal-card" aria-label="Example deal recommendation">
+          <div class="deal-card-header">
+            <span class="badge">Best match</span>
+            <span class="score">92/100</span>
+          </div>
+          <h2>Beach escape to Cancun</h2>
+          <dl class="deal-stats">
+            <div>
+              <dt>Flight</dt>
+              <dd>$318</dd>
+            </div>
+            <div>
+              <dt>Hilton</dt>
+              <dd>$724</dd>
+            </div>
+            <div>
+              <dt>Weather</dt>
+              <dd>84°F sunny</dd>
+            </div>
+          </dl>
+          <p>
+            AI pick: Hilton beats Airbnb by $164 after rewards pricing and
+            amenities. Shift dates by 2 days to save another 11%.
+          </p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <p class="eyebrow">Trip brief</p>
+          <h2>Tell the AI what you want, then rank trips by total value.</h2>
+          <p>
+            This prototype uses intelligent sample pricing to demonstrate the
+            product flow. In production, these cards connect to live flight,
+            lodging, loyalty, and weather providers.
+          </p>
+        </div>
+
+        <div class="planner-shell">
+          <form class="trip-form" id="tripForm">
+            <label>
+              Traveling from
+              <input id="origin" name="origin" type="text" placeholder="New York, NY" required />
+            </label>
+
+            <label>
+              Traveling to
+              <input id="destination" name="destination" type="text" placeholder="Miami, FL or anywhere" required />
+            </label>
+
+            <div class="two-col">
+              <label>
+                Departure date
+                <input id="departDate" name="departDate" type="date" required />
+              </label>
+              <label>
+                Return date
+                <input id="returnDate" name="returnDate" type="date" required />
+              </label>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="flexibleDates" name="flexibleDates" type="checkbox" />
+              Let AI search nearby dates for better value
+            </label>
+
+            <label>
+              Vacation category
+              <select id="category" name="category">
+                <option value="beach">Beach vacation</option>
+                <option value="city">City break</option>
+                <option value="romantic">Romantic luxury</option>
+                <option value="family">Family-friendly</option>
+                <option value="adventure">Adventure</option>
+              </select>
+            </label>
+
+            <label>
+              Hilton rewards number
+              <input
+                id="hiltonNumber"
+                name="hiltonNumber"
+                type="password"
+                inputmode="numeric"
+                placeholder="Stored securely in production"
+              />
+            </label>
+
+            <fieldset>
+              <legend>Prioritize</legend>
+              <div class="priority-grid">
+                <label><input type="radio" name="priority" value="balanced" checked /> Balanced</label>
+                <label><input type="radio" name="priority" value="lowest" /> Lowest price</label>
+                <label><input type="radio" name="priority" value="comfort" /> Comfort</label>
+                <label><input type="radio" name="priority" value="weather" /> Best weather</label>
+              </div>
+            </fieldset>
+
+            <button class="button primary full" type="submit">Compare best values</button>
+          </form>
+
+          <section class="results-panel" aria-live="polite">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">AI recommendation</p>
+                <h3 id="resultTitle">Your best-value options will appear here.</h3>
+              </div>
+              <span class="mini-badge" id="tripNights">0 nights</span>
+            </div>
+            <div class="result-list" id="results"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="features" id="how-it-works">
+        <article>
+          <span class="feature-icon">✈️</span>
+          <h3>Flight value scan</h3>
+          <p>
+            Searches origin, destination, and flexible date windows to identify
+            the lowest practical fare instead of only the cheapest fare.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">🏨</span>
+          <h3>Hilton vs Airbnb</h3>
+          <p>
+            Compares nightly rate, cleaning fees, taxes, resort fees, loyalty
+            perks, and location convenience before recommending lodging.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">☀️</span>
+          <h3>Weather-aware scoring</h3>
+          <p>
+            Uses historical and forecast weather signals to reduce the score for
+            rain-heavy beach trips or overly hot city breaks.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">🧠</span>
+          <h3>AI deal reasoning</h3>
+          <p>
+            Explains why a trip wins and when a more expensive option is still a
+            better total value because of weather, amenities, or convenience.
+          </p>
+        </article>
+      </section>
+
+      <section class="platform-plan" id="integrations">
+        <div>
+          <p class="eyebrow">Best platform recommendation</p>
+          <h2>Build this as a responsive web app first, then add a mobile app later.</h2>
+          <p>
+            A web app is the fastest way to launch because travelers can use it
+            on phone or desktop, share trip links, and securely connect travel
+            accounts with OAuth-style flows. Once usage grows, the same backend
+            can power iOS and Android apps.
+          </p>
+        </div>
+        <div class="integration-stack">
+          <div><strong>Frontend</strong><span>Next.js or React web app</span></div>
+          <div><strong>AI layer</strong><span>Deal scoring, explanation, itinerary assistant</span></div>
+          <div><strong>Travel data</strong><span>Flight API, weather API, lodging partners</span></div>
+          <div><strong>Security</strong><span>Encrypted rewards tokens, never plain-text storage</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 507 Lux Lounge. Travel smarter, lounge better.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
